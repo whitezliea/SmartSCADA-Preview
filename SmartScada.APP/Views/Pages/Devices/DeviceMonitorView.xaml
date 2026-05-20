@@ -1,0 +1,348 @@
+<UserControl x:Class="SmartScada.App.Views.Pages.Devices.DeviceMonitorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1100">
+
+    <Grid Margin="16" Background="{StaticResource BackgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ===== 标题 ===== -->
+        <Border Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="设备监控"
+                           FontSize="24" FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimaryColor}" />
+                <TextBlock Text="Device Monitor"
+                           FontSize="13" Foreground="{StaticResource TextSecondaryColor}"
+                           Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- ===== 筛选栏 ===== -->
+        <Border Grid.Row="1" Background="{StaticResource CardColor}"
+                CornerRadius="8" Padding="12" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="筛选：" Foreground="{StaticResource TextSecondaryColor}"
+                           VerticalAlignment="Center" Margin="0,0,8,0" FontSize="13" />
+
+                <ComboBox ItemsSource="{Binding TypeFilters}"
+                          SelectedItem="{Binding SelectedTypeFilter}"
+                          Width="110" Height="28" Margin="0,0,8,0"
+                          Background="{StaticResource SurfaceColor}"
+                          Foreground="{StaticResource TextPrimaryColor}" />
+
+                <ComboBox ItemsSource="{Binding StatusFilters}"
+                          SelectedItem="{Binding SelectedStatusFilter}"
+                          Width="100" Height="28" Margin="0,0,8,0"
+                          Background="{StaticResource SurfaceColor}"
+                          Foreground="{StaticResource TextPrimaryColor}" />
+
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Width="200" Height="28"
+                         Background="{StaticResource SurfaceColor}"
+                         Foreground="{StaticResource TextPrimaryColor}"
+                         CaretBrush="{StaticResource TextPrimaryColor}"
+                         VerticalContentAlignment="Center"
+                         Padding="8,0" />
+                <Button Content="刷新"
+                        Command="{Binding RefreshDevicesCommand}"
+                        Width="72" Height="28" Margin="8,0,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- ===== 主内容区：设备列表 + 设备详情 ===== -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧：设备列表 -->
+            <Border Grid.Column="0" Background="{StaticResource CardColor}"
+                    CornerRadius="8" Padding="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="设备列表"
+                               Foreground="{StaticResource TextPrimaryColor}"
+                               FontSize="13" FontWeight="Bold"
+                               Margin="4,4,0,8" />
+
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding FilteredDevices}"
+                             SelectedItem="{Binding SelectedDevice}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource SurfaceColor}"
+                                        CornerRadius="6" Padding="10,8"
+                                        Margin="0,0,0,4">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                                   Text="{Binding DeviceName}"
+                                                   Foreground="{StaticResource TextPrimaryColor}"
+                                                   FontSize="13" FontWeight="SemiBold" />
+
+                                        <Ellipse Grid.Row="0" Grid.Column="1"
+                                                 Width="8" Height="8"
+                                                 Fill="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"
+                                                 VerticalAlignment="Center" />
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                                   Text="{Binding DeviceType, StringFormat={}{0}}"
+                                                   Foreground="{StaticResource TextSecondaryColor}"
+                                                   FontSize="11" Margin="0,2,0,0" />
+                                        <TextBlock Grid.Row="1" Grid.Column="1"
+                                                   Text="{Binding Status}"
+                                                   Foreground="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"
+                                                   FontSize="11" Margin="8,2,0,0" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- 分隔线 -->
+            <GridSplitter Grid.Column="1" Width="8"
+                          Background="Transparent"
+                          HorizontalAlignment="Stretch" />
+
+            <!-- 右侧：设备详情 -->
+            <ScrollViewer Grid.Column="2"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Background="{StaticResource BackgroundColor}">
+                <StackPanel>
+                    <!-- 基本信息卡片 -->
+                    <Border Background="{StaticResource CardColor}"
+                            CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="设备详情" FontSize="15" FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryColor}"
+                                       Margin="0,0,0,12" />
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <!-- Row 0 -->
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="名称："
+                                           Foreground="{StaticResource TextSecondaryColor}"
+                                           FontSize="12" Margin="0,0,8,6" />
+                                <TextBlock Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding DeviceDetail.DeviceName}"
+                                           Foreground="{StaticResource TextPrimaryColor}"
+                                           FontSize="12" FontWeight="SemiBold" Margin="0,0,0,6" />
+
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="IP："
+                                           Foreground="{StaticResource TextSecondaryColor}"
+                                           FontSize="12" Margin="0,0,8,6" />
+                                <TextBlock Grid.Row="0" Grid.Column="3"
+                                           Foreground="{StaticResource TextPrimaryColor}"
+                                           FontSize="12" Margin="0,0,0,6">
+                                    <Run Text="{Binding DeviceDetail.IpAddress}" />
+                                    <Run Text=":" />
+                                    <Run Text="{Binding DeviceDetail.Port}" />
+                                </TextBlock>
+
+                                <!-- Row 1 -->
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="类型："
+                                           Foreground="{StaticResource TextSecondaryColor}"
+                                           FontSize="12" Margin="0,0,8,6" />
+                                <TextBlock Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding DeviceDetail.DeviceType}"
+                                           Foreground="{StaticResource TextPrimaryColor}"
+                                           FontSize="12" Margin="0,0,0,6" />
+
+                                <TextBlock Grid.Row="1" Grid.Column="2" Text="通信："
+                                           Foreground="{StaticResource TextSecondaryColor}"
+                                           FontSize="12" Margin="0,0,8,6" />
+                                <TextBlock Grid.Row="1" Grid.Column="3"
+                                           Text="{Binding DeviceDetail.ConnectionStatus}"
+                                           Foreground="{StaticResource TextPrimaryColor}"
+                                           FontSize="12" Margin="0,0,0,6" />
+
+                                <!-- Row 2 -->
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="状态："
+                                           Foreground="{StaticResource TextSecondaryColor}"
+                                           FontSize="12" Margin="0,0,8,0" />
+                                <TextBlock Grid.Row="2" Grid.Column="1"
+                                           Text="{Binding DeviceDetail.Status}"
+                                           Foreground="{Binding DeviceDetail.Status, Converter={StaticResource StatusToBrushConverter}}"
+                                           FontSize="12" FontWeight="SemiBold" />
+
+                                <TextBlock Grid.Row="2" Grid.Column="2" Text="模式："
+                                           Foreground="{StaticResource TextSecondaryColor}"
+                                           FontSize="12" Margin="0,0,8,0" />
+                                <TextBlock Grid.Row="2" Grid.Column="3"
+                                           Text="{Binding DeviceDetail.Mode}"
+                                           Foreground="{StaticResource TextPrimaryColor}"
+                                           FontSize="12" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 控制命令卡片 -->
+                    <Border Background="{StaticResource CardColor}"
+                            CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="设备控制" FontSize="13" FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryColor}"
+                                       Margin="0,0,0,10" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Start"
+                                        Command="{Binding StartDeviceCommand}"
+                                        Width="72" Height="32" Margin="0,0,8,0"
+                                        Background="{StaticResource SuccessColor}"
+                                        Foreground="#1A1A2E" FontWeight="SemiBold" />
+                                <Button Content="Stop"
+                                        Command="{Binding StopDeviceCommand}"
+                                        Width="72" Height="32" Margin="0,0,8,0"
+                                        Background="{StaticResource DangerColor}"
+                                        Foreground="White" FontWeight="SemiBold" />
+                                <Button Content="Reset"
+                                        Command="{Binding ResetDeviceCommand}"
+                                        Width="72" Height="32" Margin="0,0,8,0"
+                                        Background="{StaticResource WarningColor}"
+                                        Foreground="#1A1A2E" FontWeight="SemiBold" />
+                                <Button Content="Home"
+                                        Command="{Binding HomeDeviceCommand}"
+                                        Width="72" Height="32"
+                                        Background="{StaticResource AccentColor}"
+                                        Foreground="#1A1A2E" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <TextBlock Text="{Binding CommandExecutionMessage}"
+                                       Foreground="{StaticResource TextSecondaryColor}"
+                                       FontSize="12"
+                                       Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 关联 Tag 卡片 -->
+                    <Border Background="{StaticResource CardColor}"
+                            CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="关联 Tag" FontSize="13" FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryColor}"
+                                       Margin="0,0,0,8" />
+
+                            <DataGrid ItemsSource="{Binding DeviceDetail.AssociatedTags}"
+                                      AutoGenerateColumns="False"
+                                      BorderThickness="0"
+                                      IsReadOnly="True"
+                                      CanUserAddRows="False"
+                                      CanUserDeleteRows="False"
+                                      CanUserResizeRows="False"
+                                      MinHeight="0"
+                                      MaxHeight="160">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Tag 名称"
+                                                        Binding="{Binding TagName}"
+                                                        Width="160" />
+                                    <DataGridTextColumn Header="当前值"
+                                                        Binding="{Binding Value}"
+                                                        Width="100" />
+                                    <DataGridTextColumn Header="质量"
+                                                        Binding="{Binding Quality}"
+                                                        Width="80" />
+                                    <DataGridTextColumn Header="时间戳"
+                                                        Binding="{Binding Timestamp, StringFormat='HH:mm:ss'}"
+                                                        Width="80" />
+                                    <DataGridTemplateColumn Header="操作" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="跳转"
+                                                        Command="{Binding DataContext.NavigateToTagCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"
+                                                        Height="24" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- 关联报警卡片 -->
+                    <Border Background="{StaticResource CardColor}"
+                            CornerRadius="8" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="关联报警" FontSize="13" FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryColor}"
+                                       Margin="0,0,0,8" />
+
+                            <DataGrid ItemsSource="{Binding DeviceDetail.AssociatedAlarms}"
+                                      AutoGenerateColumns="False"
+                                      BorderThickness="0"
+                                      IsReadOnly="True"
+                                      CanUserAddRows="False"
+                                      CanUserDeleteRows="False"
+                                      CanUserResizeRows="False"
+                                      MinHeight="0"
+                                      MaxHeight="160">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="报警 ID"
+                                                        Binding="{Binding AlarmId}"
+                                                        Width="*" />
+                                    <DataGridTextColumn Header="级别"
+                                                        Binding="{Binding Level}"
+                                                        Width="80" />
+                                    <DataGridTextColumn Header="状态"
+                                                        Binding="{Binding Status}"
+                                                        Width="80" />
+                                    <DataGridTextColumn Header="消息"
+                                                        Binding="{Binding Message}"
+                                                        Width="200" />
+                                    <DataGridTemplateColumn Header="操作" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="查看"
+                                                        Command="{Binding DataContext.NavigateToAlarmCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}"
+                                                        Height="24" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

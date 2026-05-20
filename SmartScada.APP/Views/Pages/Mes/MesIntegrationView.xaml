@@ -1,0 +1,238 @@
+<UserControl x:Class="SmartScada.App.Views.Pages.Mes.MesIntegrationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="720"
+             d:DesignWidth="1100">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="260" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="MES 集成"
+                       Foreground="White"
+                       FontSize="24"
+                       FontWeight="Bold" />
+            <TextBlock Text="MES Integration"
+                       Foreground="#8888AA"
+                       FontSize="13"
+                       Margin="0,4,0,0" />
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Background="#25283D"
+                CornerRadius="8"
+                Padding="14"
+                Margin="0,0,0,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text="MES 状态："
+                               Foreground="#8E9AAF"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding MesConnectionStatus}"
+                               Foreground="{Binding MesConnectionStatus, Converter={StaticResource StatusToBrushConverter}}"
+                               FontWeight="Bold"
+                               Margin="4,0,18,0"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="BaseUrl："
+                               Foreground="#8E9AAF"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding MesBaseUrl}"
+                               Foreground="White"
+                               Margin="4,0,18,0"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding IsMockMesEnabled, StringFormat=Mock MES: {0}}"
+                               Foreground="#CBD5E1"
+                               VerticalAlignment="Center" />
+                </WrapPanel>
+
+                <WrapPanel Grid.Row="1">
+                    <Button Content="MOCK连接"
+                            Command="{Binding TestConnectionCommand}"
+                            Width="88"
+                            Height="30"
+                            Margin="0,0,8,0" />
+                    <Button Content="获取工单"
+                            Command="{Binding FetchWorkOrderCommand}"
+                            Width="88"
+                            Height="30"
+                            Margin="0,0,8,0" />
+                    <Button Content="上传生产结果"
+                            Command="{Binding UploadProductionResultCommand}"
+                            Width="112"
+                            Height="30"
+                            Margin="0,0,8,0" />
+                    <Button Content="上传视觉结果"
+                            Command="{Binding UploadVisionResultCommand}"
+                            Width="112"
+                            Height="30"
+                            Margin="0,0,8,0" />
+                    <Button Content="上传报警事件"
+                            Command="{Binding UploadAlarmEventCommand}"
+                            Width="112"
+                            Height="30"
+                            Margin="0,0,8,0" />
+                    <Button Content="重试失败任务"
+                            Command="{Binding RetryFailedUploadsCommand}"
+                            Width="112"
+                            Height="30"
+                            Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding OperationMessage}"
+                               Foreground="#8E9AAF"
+                               VerticalAlignment="Center"
+                               Margin="8,0,0,0" />
+                </WrapPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.9*" />
+                <ColumnDefinition Width="1.35*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="#25283D"
+                    CornerRadius="8"
+                    Padding="16"
+                    Margin="0,0,12,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="112" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="30" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="当前工单" Foreground="White" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="WorkOrder:" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CurrentWorkOrder.WorkOrderNo, TargetNullValue=--}" Foreground="White" />
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Product:" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding CurrentWorkOrder.ProductCode, TargetNullValue=--}" Foreground="White" />
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="TargetQty:" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding CurrentWorkOrder.TargetQuantity, TargetNullValue=--}" Foreground="White" />
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Recipe:" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding CurrentWorkOrder.RecipeName, TargetNullValue=--}" Foreground="White" />
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Status:" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding CurrentWorkOrder.Status, TargetNullValue=--}" Foreground="White" />
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="StartTime:" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding CurrentWorkOrder.StartTime, StringFormat=HH:mm:ss, TargetNullValue=--}" Foreground="White" />
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="EndTime:" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding CurrentWorkOrder.EndTime, StringFormat=HH:mm:ss, TargetNullValue=--}" Foreground="White" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Background="#25283D"
+                    CornerRadius="8"
+                    Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="上传队列" Foreground="White" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding UploadTasks}"
+                              SelectedItem="{Binding SelectedUploadTask}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Background="#252536"
+                              Foreground="White"
+                              BorderBrush="#3D3D55"
+                              RowBackground="#252536"
+                              AlternatingRowBackground="#2D2D44">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="TaskType" Binding="{Binding TaskType}" Width="130" />
+                            <DataGridTextColumn Header="BusinessKey" Binding="{Binding BusinessKey}" Width="180" />
+                            <DataGridTextColumn Header="CreatedTime" Binding="{Binding CreatedTime, StringFormat=HH:mm:ss}" Width="100" />
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="90" />
+                            <DataGridTextColumn Header="Retry" Binding="{Binding RetryCount}" Width="60" />
+                            <DataGridTextColumn Header="LastTry" Binding="{Binding LastAttemptTime}" Width="90" />
+                            <DataGridTextColumn Header="NextRetry" Binding="{Binding NextRetryTime}" Width="90" />
+                            <DataGridTextColumn Header="DeadLetter" Binding="{Binding DeadLetterTime}" Width="90" />
+                            <DataGridTextColumn Header="LastError" Binding="{Binding LastError}" Width="*" />
+                            <DataGridTemplateColumn Header="操作" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="重试"
+                                                Command="{Binding DataContext.RetrySingleUploadTaskCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                Height="24" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3"
+                Background="#25283D"
+                CornerRadius="8"
+                Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                    <TextBlock Text="API 调用日志"
+                               Foreground="White"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
+                    <Button Content="清空日志"
+                            Command="{Binding ClearApiLogsCommand}"
+                            Width="88"
+                            Height="28"
+                            HorizontalAlignment="Right" />
+                </DockPanel>
+
+                <DataGrid Grid.Row="1"
+                          ItemsSource="{Binding ApiCallLogs}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          Background="#252536"
+                          Foreground="White"
+                          BorderBrush="#3D3D55"
+                          RowBackground="#252536"
+                          AlternatingRowBackground="#2D2D44">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Time" Binding="{Binding Time, StringFormat=HH:mm:ss}" Width="100" />
+                        <DataGridTextColumn Header="Method" Binding="{Binding Method}" Width="90" />
+                        <DataGridTextColumn Header="Endpoint" Binding="{Binding Endpoint}" Width="220" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding StatusCode}" Width="80" />
+                        <DataGridTextColumn Header="Duration" Binding="{Binding DurationMs, StringFormat={}{0} ms}" Width="100" />
+                        <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

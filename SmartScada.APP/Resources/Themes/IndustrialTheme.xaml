@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Dark Industrial Theme Colors -->
+    <SolidColorBrush x:Key="BackgroundColor" Color="#1A1A2E" />
+    <SolidColorBrush x:Key="SurfaceColor" Color="#252536" />
+    <SolidColorBrush x:Key="CardColor" Color="#2D2D44" />
+    <SolidColorBrush x:Key="BorderColor" Color="#3D3D55" />
+    <SolidColorBrush x:Key="TextPrimaryColor" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TextSecondaryColor" Color="#8888AA" />
+    <SolidColorBrush x:Key="AccentColor" Color="#00BFFF" />
+    <SolidColorBrush x:Key="SuccessColor" Color="#00FF7F" />
+    <SolidColorBrush x:Key="WarningColor" Color="#FFD700" />
+    <SolidColorBrush x:Key="DangerColor" Color="#FF6B6B" />
+    <SolidColorBrush x:Key="InfoColor" Color="#00BFFF" />
+
+</ResourceDictionary>

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/解决方案项/">
+    <File Path="SmartScada.Simulator.csproj" />
+  </Folder>
+  <Project Path="SmartScada.APP/SmartScada.App.csproj" />
+  <Project Path="SmartScada.Application/SmartScada.Application.csproj" />
+  <Project Path="SmartScada.Communication/SmartScada.Communication.csproj" />
+  <Project Path="SmartScada.Domain/SmartScada.Domain.csproj" />
+  <Project Path="SmartScada.Infrastructure/SmartScada.Infrastructure.csproj" />
+  <Project Path="SmartScada.Simulator/SmartScada.Simulator.csproj" />
+  <Project Path="SmartScada.Tests/SmartScada.Tests.csproj" />
+</Solution>

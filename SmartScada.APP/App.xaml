@@ -1,0 +1,18 @@
+<Application x:Class="SmartScada.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             DispatcherUnhandledException="App_OnDispatcherUnhandledException">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Converters.xaml" />
+                <ResourceDictionary Source="Resources/Themes/IndustrialTheme.xaml" />
+                <ResourceDictionary Source="Resources/Styles/ButtonStyles.xaml" />
+                <ResourceDictionary Source="Resources/Styles/DataGridStyles.xaml" />
+                <ResourceDictionary Source="Resources/Styles/ComboBoxStyles.xaml" />
+                <ResourceDictionary Source="Resources/Templates/ViewModelTemplates.xaml" />
+                <ResourceDictionary Source="Resources/Templates/DialogTemplates.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

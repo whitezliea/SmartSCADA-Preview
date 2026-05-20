@@ -1,0 +1,48 @@
+<UserControl x:Class="SmartScada.App.Views.Shell.BottomMessageBarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="42"
+             d:DesignWidth="1280">
+
+    <Border Background="#171B26" Padding="14,6">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*" />
+                <ColumnDefinition Width="1.1*" />
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="1.8*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="{Binding LatestAlarmMessage}"
+                       Foreground="{Binding CurrentMessageLevel, Converter={StaticResource StatusToBrushConverter}}"
+                       FontSize="11"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" />
+            <TextBlock Grid.Column="1"
+                       Text="{Binding LatestOperationMessage}"
+                       Foreground="#CBD5E1"
+                       FontSize="11"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       Margin="12,0,0,0" />
+            <TextBlock Grid.Column="2"
+                       Text="{Binding BackgroundTaskMessage}"
+                       Foreground="#CBD5E1"
+                       FontSize="11"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       Margin="12,0,0,0" />
+            <TextBlock Grid.Column="3"
+                       Text="{Binding CommunicationSummary}"
+                       Foreground="#8E9AAF"
+                       FontSize="11"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       Margin="12,0,0,0" />
+        </Grid>
+    </Border>
+</UserControl>

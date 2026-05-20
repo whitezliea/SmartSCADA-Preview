@@ -1,0 +1,115 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:dialogs="clr-namespace:SmartScada.App.ViewModels.Dialogs">
+
+    <DataTemplate DataType="{x:Type dialogs:ConfirmDialogViewModel}">
+        <StackPanel>
+            <Border BorderBrush="#3A445C"
+                    BorderThickness="0,0,0,1"
+                    Padding="0,0,0,12"
+                    Margin="0,0,0,14">
+                <TextBlock Text="{Binding Title}"
+                           Foreground="White"
+                           FontSize="18"
+                           FontWeight="SemiBold" />
+            </Border>
+            <TextBlock Text="{Binding Message}"
+                       Foreground="#CBD5E1"
+                       FontSize="14"
+                       LineHeight="21"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,22" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{Binding CancelButtonText}"
+                        Command="{Binding CancelCommand}"
+                        Width="82"
+                        Height="32"
+                        Margin="0,0,8,0" />
+                <Button Content="{Binding ConfirmButtonText}"
+                        Command="{Binding ConfirmCommand}"
+                        Width="82"
+                        Height="32" />
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type dialogs:AlarmDialogViewModel}">
+        <StackPanel>
+            <Border BorderBrush="#7F1D1D"
+                    BorderThickness="0,0,0,1"
+                    Padding="0,0,0,12"
+                    Margin="0,0,0,14">
+                <TextBlock Text="{Binding Title}"
+                           Foreground="#FCA5A5"
+                           FontSize="19"
+                           FontWeight="SemiBold" />
+            </Border>
+
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="86" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="设备：" Foreground="#9AA3B8" Margin="0,0,0,8" />
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding DeviceName}" Foreground="White" Margin="0,0,0,8" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="报警：" Foreground="#9AA3B8" Margin="0,0,0,8" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding AlarmName}" Foreground="White" Margin="0,0,0,8" TextWrapping="Wrap" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="等级：" Foreground="#9AA3B8" Margin="0,0,0,8" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding AlarmLevel}" Foreground="#FCA5A5" FontWeight="SemiBold" Margin="0,0,0,8" />
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="发生时间：" Foreground="#9AA3B8" Margin="0,0,0,8" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding OccurTimeText}" Foreground="White" Margin="0,0,0,8" />
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="说明：" Foreground="#9AA3B8" />
+                <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Message}" Foreground="#CBD5E1" TextWrapping="Wrap" />
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="关闭"
+                        Command="{Binding CloseCommand}"
+                        Width="82"
+                        Height="32"
+                        Margin="0,0,8,0" />
+                <Button Content="查看详情"
+                        Command="{Binding ViewDetailCommand}"
+                        Width="90"
+                        Height="32"
+                        Margin="0,0,8,0" />
+                <Button Content="确认报警"
+                        Command="{Binding AcknowledgeCommand}"
+                        Width="90"
+                        Height="32" />
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type dialogs:MessageDialogViewModel}">
+        <StackPanel>
+            <TextBlock Text="{Binding Title}"
+                       Foreground="White"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,12" />
+            <TextBlock Text="{Binding Message}"
+                       Foreground="#CBD5E1"
+                       FontSize="13"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,20" />
+            <Button Content="{Binding ConfirmButtonText}"
+                    Command="{Binding ConfirmCommand}"
+                    Width="82"
+                    Height="32"
+                    HorizontalAlignment="Right" />
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>

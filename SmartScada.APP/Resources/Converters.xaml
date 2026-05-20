@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:SmartScada.App.Resources.Converters">
+
+    <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    <converters:StatusToBrushConverter x:Key="StatusToBrushConverter" />
+    <converters:AlarmLevelToBrushConverter x:Key="AlarmLevelToBrushConverter" />
+    <converters:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
+    <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+</ResourceDictionary>

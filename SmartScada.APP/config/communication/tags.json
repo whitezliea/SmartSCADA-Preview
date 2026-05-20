@@ -1,0 +1,34 @@
+{
+  "Tags": [
+    {
+      "Name": "Machine.Running",
+      "DeviceId": "PLC-001",
+      "Address": "1:00001",
+      "Topic": null,
+      "PayloadPath": null,
+      "DataType": "Bool",
+      "ScanRateMs": 500,
+      "IsWritable": true
+    },
+    {
+      "Name": "Edge.Vibration",
+      "DeviceId": "MQTT_EDGE_01",
+      "Address": "",
+      "Topic": "factory/line1/machine1/vibration",
+      "PayloadPath": "$.value",
+      "DataType": "Float64",
+      "ScanRateMs": 0,
+      "IsWritable": false
+    },
+    {
+      "Name": "S7.LineSpeed",
+      "DeviceId": "S7_MOCK_01",
+      "Address": "DB1.DBD0",
+      "Topic": null,
+      "PayloadPath": null,
+      "DataType": "Float32",
+      "ScanRateMs": 1000,
+      "IsWritable": true
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<UserControl x:Class="SmartScada.App.Views.Shell.TopStatusBarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="44"
+             d:DesignWidth="1280">
+
+    <Border Background="#171B26" Padding="16,6">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="SCADA Demo Platform"
+                           Foreground="#38BDF8"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center" />
+                <Border Background="#263247"
+                        CornerRadius="4"
+                        Padding="8,2"
+                        Margin="14,0,0,0">
+                    <TextBlock Text="{Binding CurrentMode}"
+                               Foreground="White"
+                               FontSize="12" />
+                </Border>
+                <TextBlock Text="{Binding CurrentUserName, StringFormat=用户：{0}}"
+                           Foreground="#CBD5E1"
+                           FontSize="12"
+                           VerticalAlignment="Center"
+                           Margin="14,0,0,0" />
+                <TextBlock Text="{Binding CurrentTime, StringFormat=HH:mm:ss}"
+                           Foreground="#CBD5E1"
+                           FontSize="12"
+                           VerticalAlignment="Center"
+                           Margin="14,0,0,0" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Command="{Binding NavigateToConnectionStatusCommand}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="0"
+                        Margin="0,0,14,0">
+                    <TextBlock Text="{Binding PlcConnectionStatus, StringFormat=PLC: {0}}"
+                               Foreground="{Binding PlcConnectionStatus, Converter={StaticResource StatusToBrushConverter}}"
+                               FontSize="12" />
+                </Button>
+                <Button Command="{Binding NavigateToConnectionStatusCommand}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="0"
+                        Margin="0,0,14,0">
+                    <TextBlock Text="{Binding VisionConnectionStatus, StringFormat=Vision: {0}}"
+                               Foreground="{Binding VisionConnectionStatus, Converter={StaticResource StatusToBrushConverter}}"
+                               FontSize="12" />
+                </Button>
+                <TextBlock Text="{Binding MesConnectionStatus, StringFormat=MES: {0}}"
+                           Foreground="{Binding MesConnectionStatus, Converter={StaticResource StatusToBrushConverter}}"
+                           FontSize="12"
+                           VerticalAlignment="Center"
+                           Margin="0,0,14,0" />
+                <Button Command="{Binding NavigateToAlarmCenterCommand}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="0">
+                    <Border Background="#3A2430"
+                            CornerRadius="4"
+                            Padding="8,2">
+                        <TextBlock Text="{Binding UnacknowledgedAlarmCount, StringFormat=Alarm: {0}}"
+                                   Foreground="#FB7185"
+                                   FontSize="12"
+                                   FontWeight="SemiBold" />
+                    </Border>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

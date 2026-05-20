@@ -1,0 +1,54 @@
+{
+  "Devices": [
+    {
+      "DeviceId": "PLC-001",
+      "Name": "主 PLC",
+      "Protocol": "ModbusTcp",
+      "Enabled": true,
+      "Host": "127.0.0.1",
+      "Port": 502,
+      "TimeoutMs": 1000,
+      "RetryCount": 3,
+      "AutoReconnect": true,
+      "Parameters": {
+        "SlaveId": "1",
+        "ByteOrder": "ABCD",
+        "WordOrder": "HighLow"
+      }
+    },
+    {
+      "DeviceId": "MQTT_EDGE_01",
+      "Name": "MQTT Edge Gateway",
+      "Protocol": "Mqtt",
+      "Enabled": false,
+      "Host": "127.0.0.1",
+      "Port": 1883,
+      "TimeoutMs": 3000,
+      "RetryCount": 3,
+      "AutoReconnect": true,
+      "Parameters": {
+        "ClientId": "SmartScadaDemoClient",
+        "UseTls": "false",
+        "TopicRoot": "factory/line1",
+        "QoS": "0"
+      }
+    },
+    {
+      "DeviceId": "S7_MOCK_01",
+      "Name": "Siemens S7 Mock PLC",
+      "Protocol": "SiemensS7",
+      "Enabled": false,
+      "Host": "127.0.0.1",
+      "Port": 102,
+      "TimeoutMs": 3000,
+      "RetryCount": 3,
+      "AutoReconnect": true,
+      "Parameters": {
+        "Mode": "Mock",
+        "CpuType": "S71200",
+        "Rack": "0",
+        "Slot": "1"
+      }
+    }
+  ]
+}

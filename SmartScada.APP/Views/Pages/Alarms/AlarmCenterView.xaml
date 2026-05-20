@@ -1,0 +1,167 @@
+<UserControl x:Class="SmartScada.App.Views.Pages.Alarms.AlarmCenterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="720"
+             d:DesignWidth="1100">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="报警中心"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="White" />
+            <TextBlock Text="Alarm Center"
+                       FontSize="13"
+                       Foreground="#8888AA"
+                       Margin="0,4,0,0" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="当前报警"
+                    Command="{Binding ShowCurrentAlarmsCommand}"
+                    Width="92"
+                    Height="30"
+                    Margin="0,0,8,0" />
+            <Button Content="历史报警"
+                    Command="{Binding ShowHistoryAlarmsCommand}"
+                    Width="92"
+                    Height="30" />
+
+            <Border Background="#5D2D2D" CornerRadius="4" Padding="12,6" Margin="18,0,8,0">
+                <TextBlock Text="{Binding Summary.ActiveCount, StringFormat=Active: {0}}" Foreground="White" />
+            </Border>
+            <Border Background="#3A2430" CornerRadius="4" Padding="12,6" Margin="0,0,8,0">
+                <TextBlock Text="{Binding Summary.CriticalCount, StringFormat=Critical: {0}}" Foreground="#FB7185" />
+            </Border>
+            <Border Background="#3A3524" CornerRadius="4" Padding="12,6">
+                <TextBlock Text="{Binding Summary.WarningCount, StringFormat=Warning: {0}}" Foreground="#FACC15" />
+            </Border>
+        </StackPanel>
+
+        <Border Grid.Row="2"
+                Background="#25283D"
+                CornerRadius="8"
+                Padding="12"
+                Margin="0,0,0,12">
+            <WrapPanel>
+                <TextBlock Text="等级：" Foreground="#8E9AAF" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <ComboBox ItemsSource="{Binding LevelFilters}" SelectedItem="{Binding LevelFilter}" Width="110" Height="28" Margin="0,0,12,0" />
+
+                <TextBlock Text="状态：" Foreground="#8E9AAF" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <ComboBox ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding StatusFilter}" Width="130" Height="28" Margin="0,0,12,0" />
+
+                <TextBlock Text="设备：" Foreground="#8E9AAF" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <ComboBox ItemsSource="{Binding DeviceFilters}" SelectedItem="{Binding DeviceFilter}" Width="140" Height="28" Margin="0,0,12,0" />
+
+                <TextBlock Text="时间：" Foreground="#8E9AAF" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <ComboBox ItemsSource="{Binding TimeRangeFilters}" SelectedItem="{Binding TimeRangeFilter}" Width="120" Height="28" Margin="0,0,12,0" />
+
+                <TextBlock Text="搜索：" Foreground="#8E9AAF" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Width="180" Height="28" Background="#2D2D44" Foreground="White" BorderBrush="#3D3D55" Margin="0,0,12,0" />
+
+                <Button Content="刷新" Command="{Binding RefreshAlarmsCommand}" Width="72" Height="28" Margin="0,0,8,0" />
+                <Button Content="清除" Command="{Binding ClearFiltersCommand}" Width="72" Height="28" />
+            </WrapPanel>
+        </Border>
+
+        <DataGrid Grid.Row="3"
+                  ItemsSource="{Binding FilteredAlarms}"
+                  SelectedItem="{Binding SelectedAlarm}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  Background="#252536"
+                  Foreground="White"
+                  BorderBrush="#3D3D55"
+                  RowBackground="#252536"
+                  AlternatingRowBackground="#2D2D44">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Level" Binding="{Binding Level}" Width="90" />
+                <DataGridTextColumn Header="Time" Binding="{Binding RaisedAt, StringFormat=HH:mm:ss}" Width="90" />
+                <DataGridTextColumn Header="Device" Binding="{Binding DeviceName}" Width="120" />
+                <DataGridTextColumn Header="Alarm" Binding="{Binding AlarmName}" Width="170" />
+                <DataGridTextColumn Header="Tag" Binding="{Binding TagName}" Width="170" />
+                <DataGridTextColumn Header="Trigger" Binding="{Binding TriggerValue}" Width="90" />
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110" />
+                <DataGridTextColumn Header="AckUser" Binding="{Binding AckUser}" Width="90" />
+                <DataGridTextColumn Header="ClearTime" Binding="{Binding ClearTime, StringFormat=HH:mm:ss}" Width="100" />
+                <DataGridTextColumn Header="MES" Binding="{Binding MesUploadStatus}" Width="90" />
+                <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="4" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#25283D" CornerRadius="8" Padding="16" Margin="0,0,12,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="96" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="96" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="名称：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedAlarm.AlarmName, TargetNullValue=--}" Foreground="White" FontWeight="SemiBold" />
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="设备：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="0" Grid.Column="3" Text="{Binding SelectedAlarm.DeviceName, TargetNullValue=--}" Foreground="White" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Tag：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedAlarm.TagName, TargetNullValue=--}" Foreground="White" />
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="触发值：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding SelectedAlarm.TriggerValue, TargetNullValue=--}" Foreground="White" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="阈值：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedAlarm.Threshold, TargetNullValue=--}" Foreground="White" />
+                    <TextBlock Grid.Row="2" Grid.Column="2" Text="发生时间：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding SelectedAlarm.RaisedAt, StringFormat=HH:mm:ss, TargetNullValue=--}" Foreground="White" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="确认人：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SelectedAlarm.AckUser, TargetNullValue=-}" Foreground="White" />
+                    <TextBlock Grid.Row="3" Grid.Column="2" Text="确认时间：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="3" Grid.Column="3" Text="{Binding SelectedAlarm.AcknowledgedAt, StringFormat=HH:mm:ss, TargetNullValue=-}" Foreground="White" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="恢复时间：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedAlarm.ClearTime, StringFormat=HH:mm:ss, TargetNullValue=-}" Foreground="White" />
+                    <TextBlock Grid.Row="4" Grid.Column="2" Text="描述：" Foreground="#8E9AAF" />
+                    <TextBlock Grid.Row="4" Grid.Column="3" Text="{Binding SelectedAlarm.Description, TargetNullValue=--}" Foreground="White" TextTrimming="CharacterEllipsis" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Background="#25283D" CornerRadius="8" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="操作" Foreground="White" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,12" />
+                    <Button Content="确认报警" Command="{Binding AcknowledgeAlarmCommand}" Height="32" Margin="0,0,0,8" />
+                    <Button Content="查看设备" Command="{Binding NavigateToDeviceCommand}" Height="32" Margin="0,0,0,8" />
+                    <Button Content="查看 Tag" Command="{Binding NavigateToTagCommand}" Height="32" Margin="0,0,0,8" />
+                    <Button Content="上传 MES" Command="{Binding UploadAlarmToMesCommand}" Height="32" Margin="0,0,0,8" />
+                    <Button Content="导出历史" Command="{Binding ExportAlarmHistoryCommand}" Height="32" />
+                    <TextBlock Text="{Binding OperationMessage}" Foreground="#8E9AAF" TextWrapping="Wrap" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

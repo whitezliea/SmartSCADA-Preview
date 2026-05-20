@@ -1,0 +1,81 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shellVm="clr-namespace:SmartScada.App.ViewModels.Shell"
+    xmlns:shellViews="clr-namespace:SmartScada.App.Views.Shell"
+    xmlns:dashboardVm="clr-namespace:SmartScada.App.ViewModels.Pages.Dashboard"
+    xmlns:dashboardViews="clr-namespace:SmartScada.App.Views.Pages.Dashboard"
+    xmlns:tagVm="clr-namespace:SmartScada.App.ViewModels.Pages.Tags"
+    xmlns:tagViews="clr-namespace:SmartScada.App.Views.Pages.Tags"
+    xmlns:alarmVm="clr-namespace:SmartScada.App.ViewModels.Pages.Alarms"
+    xmlns:alarmViews="clr-namespace:SmartScada.App.Views.Pages.Alarms"
+    xmlns:visionVm="clr-namespace:SmartScada.App.ViewModels.Pages.Vision"
+    xmlns:visionViews="clr-namespace:SmartScada.App.Views.Pages.Vision"
+    xmlns:mesVm="clr-namespace:SmartScada.App.ViewModels.Pages.Mes"
+    xmlns:mesViews="clr-namespace:SmartScada.App.Views.Pages.Mes"
+    xmlns:historyVm="clr-namespace:SmartScada.App.ViewModels.Pages.History"
+    xmlns:historyViews="clr-namespace:SmartScada.App.Views.Pages.History"
+    xmlns:logsVm="clr-namespace:SmartScada.App.ViewModels.Pages.Logs"
+    xmlns:logsViews="clr-namespace:SmartScada.App.Views.Pages.Logs"
+    xmlns:settingsVm="clr-namespace:SmartScada.App.ViewModels.Pages.Settings"
+    xmlns:settingsViews="clr-namespace:SmartScada.App.Views.Pages.Settings"
+    xmlns:simVm="clr-namespace:SmartScada.App.ViewModels.Pages.Simulator"
+    xmlns:simViews="clr-namespace:SmartScada.App.Views.Pages.Simulator"
+    xmlns:deviceVm="clr-namespace:SmartScada.App.ViewModels.Pages.Devices"
+    xmlns:deviceViews="clr-namespace:SmartScada.App.Views.Pages.Devices">
+
+    <!-- Shell ViewModels -->
+    <DataTemplate DataType="{x:Type shellVm:TopStatusBarViewModel}">
+        <shellViews:TopStatusBarView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type shellVm:NavigationBarViewModel}">
+        <shellViews:NavigationBarView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type shellVm:BottomMessageBarViewModel}">
+        <shellViews:BottomMessageBarView />
+    </DataTemplate>
+
+    <!-- Page ViewModels -->
+    <DataTemplate DataType="{x:Type dashboardVm:DashboardViewModel}">
+        <dashboardViews:DashboardView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type tagVm:TagMonitorViewModel}">
+        <tagViews:TagMonitorView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type alarmVm:AlarmCenterViewModel}">
+        <alarmViews:AlarmCenterView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type visionVm:VisionViewModel}">
+        <visionViews:VisionView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type mesVm:MesIntegrationViewModel}">
+        <mesViews:MesIntegrationView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type historyVm:TrendHistoryViewModel}">
+        <historyViews:TrendHistoryView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type logsVm:LogsViewModel}">
+        <logsViews:LogsView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type simVm:SimulatorViewModel}">
+        <simViews:SimulatorView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type deviceVm:DeviceMonitorViewModel}">
+        <deviceViews:DeviceMonitorView />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type settingsVm:SettingsShellViewModel}">
+        <settingsViews:SettingsShellView />
+    </DataTemplate>
+
+</ResourceDictionary>
